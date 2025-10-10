@@ -6,6 +6,9 @@
  * Versão: 1.0
 ***********************************************************************/
 
+//Modal para criar o aguarde
+const modal = document.getElementById('modal')
+
 const setCarregarDados = function(livros){
     //Recebendo a div principal para criar os CARDS
     let div_cardProdutos = document.getElementById('cardProdutos')
@@ -44,11 +47,17 @@ const setCarregarDados = function(livros){
 
 const getDadosAPI = async function(){
 
+ 
+
     //URL da API de livros
     let url = 'https://back-end-disney-api.onrender.com/v1/disney'
 
+
+    modal.style.display = "block"
     //Executa o fetch na URL
     let response = await fetch(url)
+    
+    
 
     //Recebe somente os dados do corpo da resposta em formato JSON
     let dados = await response.json()
@@ -63,6 +72,8 @@ window.addEventListener('load', async function(){
 
    //Encaminha os dados da API para a função carregar no HTML
     setCarregarDados(dados)
+
+    modal.style.display = "none"
     // cotacao()
    //Chama a função para carregar os livros com o array local
    //getCarregarLivros(livros[0])
